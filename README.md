@@ -112,3 +112,11 @@ Legal index, with what each document answers and the code to check each claim ag
 ---
 
 Two audits live in the repository rather than in a message: [`AUDIT.md`](AUDIT.md) and [`AUDIT-2026-11-15.md`](AUDIT-2026-11-15.md). Each records what was found, what was fixed, and what is an accepted risk.
+
+---
+
+## Support
+
+**Sponsor:** [GitHub Sponsors](https://github.com/sponsors/drsamonline) · [Ko-fi](https://ko-fi.com/matneo) · [PayPal](https://paypal.me/drsohilmomin?locale.x=en_GB&country.x=IN) · [books](https://www.amazon.com/stores/author/B08ZT331LY/allbooks) · UPI `drsohilboi@ybl` — free, offline, no account
+
+Nothing is gated behind it: no accounts, no tracking.
