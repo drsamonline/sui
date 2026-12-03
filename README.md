@@ -1,5 +1,11 @@
 # Sui
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="sui — Sui — verification-first, privacy-aware free-tier AI gateway. Free tiers, verified before use." width="100%">
+</p>
+<!-- visual:end -->
+
 **A free-tier AI gateway that proves a route before it takes it.**
 
 Point Cline, Continue, Cursor, Aider or your own app at one endpoint. Sui picks a provider that is actually answering, refuses to spend money unless you open the gate, and tells you in plain language why each request went where it did.
