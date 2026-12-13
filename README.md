@@ -2,7 +2,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="sui — Sui — verification-first, privacy-aware free-tier AI gateway. Free tiers, verified before use." width="100%">
+  <img src="assets/readme/card.svg" alt="sui: Sui - verification-first, privacy-aware free-tier AI gateway. Free tiers, verified before use." width="100%">
 </p>
 <!-- visual:end -->
 
