@@ -2,6 +2,34 @@
 
 Every entry names what shipped and what it costs you to adopt. Nothing is listed here that a command does not prove.
 
+## Unreleased — 2026-12-14
+
+### Fixed
+
+- **`npm run link` pointed at a file that did not exist.** `package.json` has named
+  `node_modules`-style linking as a script since the workspaces were introduced, and
+  `scripts/link-workspaces.mjs` was never written. On a fresh clone the suite then failed in a way
+  that reads like 69 broken tests: every test importing `@drsamonline/telemetry` — or any other
+  workspace package — died with `ERR_MODULE_NOT_FOUND`, because nothing had put the packages where
+  node looks for them. Measured 2026-12-14, before installing: **158 tests, 89 pass, 69 fail.**
+  The script now exists (symlinks, never copies, so a linked package cannot drift from the one
+  under test), supports `-- --check` to report what does not resolve, and with `npm install` the
+  same tree gives **656 tests, 656 pass, 0 fail**. The 69 were one missing link, not 69 defects.
+- **The install step was load-bearing and undocumented as such.** `npm run link` fixes only the
+  workspace half; the suite still needs `npm install` for the 20 third-party packages
+  (`npm run link` alone: 288 tests, 228 pass, 60 fail). The README now says why `npm install` is
+  not optional before `npm test`.
+
+### Recorded, not built
+
+- **The provider abstraction this row asked for already exists.** `@drsamonline/providers`
+  exports `createAdapter(providerId, provider, env)`, every adapter returns the same normalised
+  shape so routing never special-cases a vendor, adapters are created lazily and cached per
+  provider (`docs/ARCHITECTURE.md`), and an MCP server is a provider like any other
+  (`docs/MCP.md`). There is nothing to abstract; 656 tests cover it.
+- **`localix` does not exist.** `drsamonline/localix` returns 404 — no repository, no branch, no
+  package. The abstraction it was meant to provide is the one above.
+
 ## 0.12.50 — 2026-11-24
 
 ### Fixed

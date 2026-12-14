@@ -42,6 +42,12 @@ npm install
 ./sui                 # or: .\sui.cmd on Windows
 ```
 
+`npm install` is **not optional before `npm test`**: it installs the 20 third-party dev packages
+*and* links the 17 `packages/*` workspaces into `node_modules/@drsamonline`. Skip it and the
+suite fails with `ERR_MODULE_NOT_FOUND` in a way that reads like broken tests — on 2026-12-14 that
+was 69 failures out of 158, all one missing link. `npm run link` re-creates just the workspace
+links (and `npm run link -- --check` says which ones do not resolve).
+
 **Not on npm yet**, so `npx sui` has nothing to download. The wrapper above runs the source directly; `npm link` gives you a global `sui` if you want one. Windows, step by step: [`docs/WINDOWS.md`](docs/WINDOWS.md).
 
 Then anything that speaks OpenAI:
