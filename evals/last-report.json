@@ -1,6 +1,6 @@
 {
   "mode": "real",
-  "ranAt": "2026-11-23T09:49:21.955Z",
+  "ranAt": "2026-12-21T12:04:11.171Z",
   "combo": "chat-default",
   "passRate": 0.42,
   "passed": 21,
@@ -201,5 +201,8 @@
       "reason": "none of: 7"
     }
   ],
+  "baseline": {
+    "read": false
+  },
   "note": "Real run against combo \"chat-default\"."
 }
