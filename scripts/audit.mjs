@@ -175,6 +175,15 @@ const record = (check, problems, okDetail) => {
 {
   const problems = [];
   const bodies = source.map((f) => [f, read(f)]);
+  // A file the README tells you to RUN is an entry point, not a dead module.
+  // `test-node.js` was added on 2026-12-21 and the next CI run failed this check
+  // on it: the README says `node test-node.js`, nothing imports it, and nothing
+  // should — it is spawned by the checker that reads its total.
+  const readme = read('README.md');
+  const runFromReadme = (file) => {
+    const escaped = file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`\\bnode\\s+${escaped}\\b`).test(readme);
+  };
   for (const [file] of bodies) {
     if (/index\.js$|cli\.js$|server\.js$|workers\.js$|limits\.js$/.test(file)) continue;
     // entry points and examples are reachable by being run, not imported
@@ -185,7 +194,8 @@ const record = (check, problems, okDetail) => {
       file.startsWith('docs/') ||
       file.includes('/bin/') ||
       // spawned as a child process, never imported: a runner has no importer
-      file.endsWith('/runner.js')
+      file.endsWith('/runner.js') ||
+      runFromReadme(file)
     ) continue;
     const base = relative(ROOT, join(ROOT, file)).replace(/\\/g, '/');
     const stem = base.replace(/\.js$/, '');

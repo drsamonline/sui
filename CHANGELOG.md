@@ -2,6 +2,18 @@
 
 Every entry names what shipped and what it costs you to adopt. Nothing is listed here that a command does not prove.
 
+## Unreleased — 2026-12-24
+
+### Fixed
+
+- **`npm run audit` failed on `test-node.js` as a dead module.** `test-node.js` was added on
+  2026-12-21 as the entry point a checker runs, and the next CI run failed check 8 of
+  `scripts/audit.mjs`: nothing imports it, and nothing should — the README says
+  `node test-node.js` and the checker spawns it. A file the README tells you to RUN is now an
+  entry point, not a dead module. A genuinely dead root module is still reported (measured: a
+  probe file dropped at the root gives `dead-probe.js is never imported`). `node scripts/audit.mjs`
+  → all 8 checks passed; `node test-node.js` → 656 passed, 0 failed.
+
 ## Unreleased — 2026-12-14
 
 ### Fixed
